@@ -1,5 +1,17 @@
 const STORAGE_KEY = 'erick-pre-cadastros';
+const SESSION_KEY = 'erick-admin-session';
 const STATUS_OPTIONS = ['Novo contato', 'Aguardando retorno', 'Em triagem', 'Cliente ativo', 'Não convertido'];
+
+function getSession() {
+  try {
+    const session = JSON.parse(localStorage.getItem(SESSION_KEY));
+    return session?.email ? session : null;
+  } catch {
+    return null;
+  }
+}
+
+const currentSession = getSession();
 
 function readLeads() {
   try {
@@ -84,7 +96,7 @@ function renderPanel(search = '', filter = 'Todos') {
       <div class="panel-main">
         <header class="panel-topbar">
           <div class="breadcrumb">Atendimento <strong>Pré-cadastros</strong></div>
-          <div class="user-pill"><span class="user-avatar">E</span><span>Dr. Erick<br /><small>Administrador</small></span></div>
+          <div class="user-pill"><span class="user-avatar">${escapeHtml(currentSession.name.charAt(0))}</span><span>${escapeHtml(currentSession.name)}<br /><small>${escapeHtml(currentSession.role)}</small></span><button class="row-action" type="button" data-logout>Sair</button></div>
         </header>
         <main class="panel-content">
           <div class="demo-banner"><strong>Protótipo navegável:</strong> os dados ficam somente neste navegador para demonstração. A versão real usará base de dados protegida e acesso com senha.</div>
@@ -131,6 +143,10 @@ function renderPanel(search = '', filter = 'Todos') {
   document.querySelector('#lead-search').addEventListener('input', (event) => renderPanel(event.target.value, document.querySelector('#status-filter').value));
   document.querySelector('#status-filter').addEventListener('change', (event) => renderPanel(document.querySelector('#lead-search').value, event.target.value));
   document.querySelectorAll('[data-action="open"]').forEach((button) => button.addEventListener('click', () => openLead(button.dataset.id)));
+  document.querySelector('[data-logout]').addEventListener('click', () => {
+    localStorage.removeItem(SESSION_KEY);
+    window.location.replace('login.html');
+  });
 }
 
 function openLead(id) {
@@ -178,5 +194,9 @@ function openLead(id) {
   });
 }
 
-ensureDemoLeads();
-renderPanel();
+if (currentSession) {
+  ensureDemoLeads();
+  renderPanel();
+} else {
+  window.location.replace('login.html');
+}

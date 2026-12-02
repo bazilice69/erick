@@ -34,6 +34,7 @@ function renderPage() {
         <nav class="nav-links" aria-label="Navegação principal">
           <a href="#como-ajudamos">Como ajudamos</a>
           <a href="#atendimento">Atendimento</a>
+          <a href="login.html">Área do escritório</a>
           <a class="button button-gold button-small" href="#solicitar">Solicitar análise</a>
         </nav>
       </div>

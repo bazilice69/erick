@@ -10,16 +10,22 @@ Protótipo inicial de uma vitrine de captação e painel de pré-atendimentos pa
 - Armazenamento local no navegador, apenas para demonstração.
 - Painel com lista de solicitações, filtros, status e detalhes do possível cliente.
 - Botão para abrir uma conversa no WhatsApp com mensagem inicial preenchida.
+- Área administrativa de demonstração com login e logout.
 
 ## Como demonstrar
 
-Abra `index.html` no navegador. Após enviar o formulário, abra `painel.html` no mesmo navegador para visualizar o pré-cadastro criado.
+Abra `index.html` no navegador. A entrada administrativa fica em `login.html` e o painel protegido por demonstração fica em `painel.html`.
+
+Use as credenciais de teste:
+
+- **E-mail:** `admin@erickadvocacia.com.br`
+- **Senha:** `teste123`
 
 O painel contém exemplos de demonstração somente quando não houver dados locais. Eles ficam armazenados no navegador atual e podem ser apagados ao limpar os dados do site.
 
 ## Limites desta primeira versão
 
-Este é um protótipo visual e de fluxo. Ainda **não** possui servidor, banco de dados, login, integração real com WhatsApp, envio de e-mail ou armazenamento seguro de documentos.
+Este é um protótipo visual e de fluxo. O login exibido é apenas de demonstração e ainda **não** possui servidor, banco de dados, autenticação segura, integração real com WhatsApp, envio de e-mail ou armazenamento seguro de documentos.
 
 Antes de atender pessoas reais, as próximas etapas obrigatórias são:
 
