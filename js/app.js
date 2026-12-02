@@ -1,4 +1,16 @@
 const STORAGE_KEY = 'erick-pre-cadastros';
+const DEMO_TESTIMONIALS = [
+  { initials: 'MS', name: 'Maria S.', area: 'Aposentadoria', quote: '“Fui atendida com atenção e consegui entender os próximos passos.”' },
+  { initials: 'JR', name: 'João R.', area: 'Benefício do INSS', quote: '“A explicação foi clara e minha família se sentiu acolhida.”' },
+  { initials: 'AC', name: 'Ana C.', area: 'BPC/LOAS', quote: '“O atendimento trouxe mais tranquilidade para nossa família.”' },
+  { initials: 'PL', name: 'Pedro L.', area: 'Aposentadoria', quote: '“Tive orientação desde o primeiro contato com o escritório.”' },
+  { initials: 'EF', name: 'Elisa F.', area: 'Pensão por morte', quote: '“Fui ouvida com respeito em um momento muito delicado.”' },
+  { initials: 'CS', name: 'Carlos S.', area: 'Benefício por incapacidade', quote: '“A conversa foi simples e tirou muitas das minhas dúvidas.”' },
+  { initials: 'RM', name: 'Rita M.', area: 'BPC/LOAS', quote: '“O escritório explicou o atendimento de uma forma que eu entendi.”' },
+  { initials: 'GP', name: 'Gilberto P.', area: 'Aposentadoria', quote: '“Recebi atenção e soube exatamente como seguir.”' },
+  { initials: 'LS', name: 'Luciana S.', area: 'Benefício do INSS', quote: '“A equipe demonstrou cuidado desde o primeiro retorno.”' },
+  { initials: 'AM', name: 'Antônio M.', area: 'Atendimento previdenciário', quote: '“A orientação inicial foi muito importante para minha decisão.”' }
+];
 
 function getLeads() {
   try {
@@ -86,17 +98,18 @@ function renderPage() {
           <div class="section-heading">
             <div class="eyebrow">Experiências de clientes</div>
             <h2 class="display">Atendimento que começa com escuta.</h2>
-            <p>Esta seção está preparada para receber relatos reais, publicados somente após autorização expressa do cliente.</p>
+            <p>Veja como essa área ficará no site final, quando houver relatos reais e autorizados.</p>
           </div>
-          <div class="testimonial-grid" aria-label="Espaços reservados para depoimentos autorizados">
-            ${Array.from({ length: 10 }, (_, index) => `
+          <div class="demo-testimonial-alert"><strong>Demonstração visual:</strong> os nomes, avatares e textos abaixo são fictícios e existem somente para mostrar o layout. Eles não serão publicados na versão final.</div>
+          <div class="testimonial-grid" aria-label="Demonstração visual de depoimentos">
+            ${DEMO_TESTIMONIALS.map((testimonial) => `
               <article class="testimonial-placeholder">
-                <div class="testimonial-avatar" aria-hidden="true">${String(index + 1).padStart(2, '0')}</div>
-                <div><span>Depoimento reservado</span><strong>Cliente ${String(index + 1).padStart(2, '0')}</strong></div>
-                <p>Espaço para relato real e autorizado, com nome abreviado e foto consentida quando aplicável.</p>
+                <div class="testimonial-avatar" aria-label="Avatar ilustrativo de ${testimonial.name}">${testimonial.initials}</div>
+                <div><span>${testimonial.area}</span><strong>${testimonial.name}</strong></div>
+                <p>${testimonial.quote}</p>
               </article>`).join('')}
           </div>
-          <p class="testimonial-note">As fotos, nomes e avaliações serão adicionados somente com autorização do cliente e revisão do escritório.</p>
+          <p class="testimonial-note">Na versão final, cada card será substituído por relato verdadeiro, nome abreviado e foto somente quando houver autorização expressa do cliente.</p>
         </div>
       </section>
 

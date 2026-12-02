@@ -230,3 +230,7 @@ td small { color: #77808b; }
 @media (max-width: 650px) {
   .testimonial-grid { grid-template-columns: 1fr; }
 }
+
+.demo-testimonial-alert { margin: -17px 0 20px; padding: 13px 15px; border: 1px solid rgba(229,207,156,.42); background: rgba(200,169,104,.12); color: #f0dfb3; font-size: .82rem; }
+.testimonial-placeholder { transition: transform .2s ease, border-color .2s ease; }
+.testimonial-placeholder:hover { transform: translateY(-3px); border-color: rgba(229,207,156,.68); }
