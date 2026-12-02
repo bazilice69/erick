@@ -81,6 +81,25 @@ function renderPage() {
         </div>
       </section>
 
+      <section id="depoimentos" class="section testimonials-section">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">Experiências de clientes</div>
+            <h2 class="display">Atendimento que começa com escuta.</h2>
+            <p>Esta seção está preparada para receber relatos reais, publicados somente após autorização expressa do cliente.</p>
+          </div>
+          <div class="testimonial-grid" aria-label="Espaços reservados para depoimentos autorizados">
+            ${Array.from({ length: 10 }, (_, index) => `
+              <article class="testimonial-placeholder">
+                <div class="testimonial-avatar" aria-hidden="true">${String(index + 1).padStart(2, '0')}</div>
+                <div><span>Depoimento reservado</span><strong>Cliente ${String(index + 1).padStart(2, '0')}</strong></div>
+                <p>Espaço para relato real e autorizado, com nome abreviado e foto consentida quando aplicável.</p>
+              </article>`).join('')}
+          </div>
+          <p class="testimonial-note">As fotos, nomes e avaliações serão adicionados somente com autorização do cliente e revisão do escritório.</p>
+        </div>
+      </section>
+
       <section id="solicitar" class="section section-navy">
         <div class="container form-layout">
           <div class="form-intro">
