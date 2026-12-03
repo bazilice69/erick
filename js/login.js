@@ -1,8 +1,8 @@
 const SESSION_KEY = 'erick-admin-session';
 const DEMO_CREDENTIALS = {
-  email: 'admin@erickadvocacia.com.br',
+  email: 'admin@rprev.com.br',
   password: 'teste123',
-  name: 'Dr. Erick'
+  name: 'RPREV'
 };
 
 function hasSession() {
@@ -17,8 +17,8 @@ function renderLogin() {
   document.querySelector('#login-app').innerHTML = `
     <section class="login-shell">
       <a class="brand login-brand" href="index.html" aria-label="Voltar para o site público">
-        <img src="assets/logo-mark.svg" alt="Monograma ER" />
-        <span>Erick Advocacia<small>Painel de atendimento</small></span>
+        <img src="assets/rprev-logo.svg" alt="Logo RPREV" />
+        <span>RPREV<small>Área administrativa</small></span>
       </a>
       <div class="login-card">
         <div class="eyebrow">Área restrita</div>
@@ -32,7 +32,7 @@ function renderLogin() {
         </form>
         <div class="demo-credentials">
           <strong>Acesso de demonstração</strong>
-          <span>E-mail: <code>admin@erickadvocacia.com.br</code></span>
+          <span>E-mail: <code>admin@rprev.com.br</code></span>
           <span>Senha: <code>teste123</code></span>
           <button id="fill-demo" type="button">Preencher dados de teste</button>
         </div>

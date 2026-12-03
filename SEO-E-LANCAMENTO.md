@@ -5,9 +5,9 @@ O protótipo possui título, descrição, imagem de marca e metatags sociais bá
 ## Antes de liberar no Google
 
 1. Registrar e conectar o domínio oficial.
-2. Substituir o monograma provisório pelo logo oficial.
-3. Inserir telefone, WhatsApp, e-mail e endereço/área de atendimento reais.
-4. Validar nome profissional, número da OAB e textos institucionais com o Erick.
+2. Confirmar se a marca vetorial provisória será substituída pelo arquivo oficial de logo em alta resolução.
+3. Confirmar e-mail profissional, endereço/área de atendimento e CNPJ quando disponível.
+4. Validar nome profissional, dados de registro aplicáveis e textos institucionais com o responsável pela RPREV.
 5. Criar páginas de Política de Privacidade e aviso de cookies, se aplicável.
 6. Configurar hospedagem com HTTPS e redirecionamento para o domínio oficial.
 7. Trocar a metatag `noindex, nofollow` por `index, follow` após a revisão final.

@@ -1,51 +1,30 @@
-const STORAGE_KEY = 'erick-pre-cadastros';
+const RPREV_PHONE = '5511953338793';
+const RPREV_INSTAGRAM = 'https://www.instagram.com/rprev_/';
+
 const DEMO_TESTIMONIALS = [
   { initials: 'MS', name: 'Maria S.', area: 'Aposentadoria', quote: '“Fui atendida com atenção e consegui entender os próximos passos.”' },
   { initials: 'JR', name: 'João R.', area: 'Benefício do INSS', quote: '“A explicação foi clara e minha família se sentiu acolhida.”' },
   { initials: 'AC', name: 'Ana C.', area: 'BPC/LOAS', quote: '“O atendimento trouxe mais tranquilidade para nossa família.”' },
-  { initials: 'PL', name: 'Pedro L.', area: 'Aposentadoria', quote: '“Tive orientação desde o primeiro contato com o escritório.”' },
-  { initials: 'EF', name: 'Elisa F.', area: 'Pensão por morte', quote: '“Fui ouvida com respeito em um momento muito delicado.”' },
-  { initials: 'CS', name: 'Carlos S.', area: 'Benefício por incapacidade', quote: '“A conversa foi simples e tirou muitas das minhas dúvidas.”' },
-  { initials: 'RM', name: 'Rita M.', area: 'BPC/LOAS', quote: '“O escritório explicou o atendimento de uma forma que eu entendi.”' },
-  { initials: 'GP', name: 'Gilberto P.', area: 'Aposentadoria', quote: '“Recebi atenção e soube exatamente como seguir.”' },
-  { initials: 'LS', name: 'Luciana S.', area: 'Benefício do INSS', quote: '“A equipe demonstrou cuidado desde o primeiro retorno.”' },
-  { initials: 'AM', name: 'Antônio M.', area: 'Atendimento previdenciário', quote: '“A orientação inicial foi muito importante para minha decisão.”' }
+  { initials: 'EF', name: 'Elisa F.', area: 'Pensão por morte', quote: '“Fui ouvida com respeito em um momento muito delicado.”' }
 ];
 
-function getLeads() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  } catch {
-    return [];
-  }
-}
-
-function saveLeads(leads) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
-}
-
-function nextId() {
-  const year = new Date().getFullYear();
-  const currentYear = getLeads().filter((lead) => lead.id?.startsWith(`PRE-${year}`));
-  const highest = currentYear.reduce((max, lead) => {
-    const sequence = Number(lead.id.split('-').pop());
-    return Number.isFinite(sequence) ? Math.max(max, sequence) : max;
-  }, 0);
-
-  return `PRE-${year}-${String(highest + 1).padStart(4, '0')}`;
+function whatsappLink(message) {
+  return `https://wa.me/${RPREV_PHONE}?text=${encodeURIComponent(message)}`;
 }
 
 function renderPage() {
   document.querySelector('#app').innerHTML = `
-    <header class="public-nav">
+    <header class="public-nav rprev-nav">
       <div class="container">
-        <a class="brand" href="#inicio" aria-label="Erick Advocacia Previdenciária, início">
-          <img src="assets/logo-mark.svg" alt="Monograma ER" />
-          <span>Erick Advocacia<small>Previdenciária</small></span>
+        <a class="brand rprev-brand" href="#inicio" aria-label="RPREV Assessoria Previdenciária, início">
+          <img src="assets/rprev-logo.svg" alt="Logo RPREV" />
+          <span>RPREV<small>Assessoria Previdenciária</small></span>
         </a>
         <nav class="nav-links" aria-label="Navegação principal">
-          <a href="#como-ajudamos">Como ajudamos</a>
-          <a href="#atendimento">Atendimento</a>
+          <a href="#atuacao">Atuação</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a href="${RPREV_INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>
           <a href="login.html">Área do escritório</a>
           <a class="button button-gold button-small" href="#solicitar">Solicitar análise</a>
         </nav>
@@ -53,163 +32,94 @@ function renderPage() {
     </header>
 
     <main id="inicio">
-      <section class="hero">
+      <section class="hero rprev-hero">
         <div class="container hero-grid">
           <div>
-            <div class="eyebrow">Direito Previdenciário</div>
-            <h1 class="display">Orientação clara para seus <span>direitos no INSS.</span></h1>
-            <p class="hero-copy">Atendimento humano e cuidadoso para aposentadorias, benefícios negados, BPC/LOAS, pensão por morte e outras questões previdenciárias.</p>
+            <div class="eyebrow">Planejamento · Segurança · Tranquilidade</div>
+            <h1 class="display">Seus direitos previdenciários merecem <span>atenção especializada.</span></h1>
+            <p class="hero-copy">Orientação inicial para aposentadoria, benefícios do INSS, BPC/LOAS, pensão por morte, revisão de benefício e outras demandas previdenciárias.</p>
             <div class="hero-actions">
               <a class="button button-gold" href="#solicitar">Solicitar análise inicial <span aria-hidden="true">→</span></a>
-              <a class="button button-outline" href="tel:+550000000000" aria-label="Ligar para o escritório">Ligar para o escritório</a>
+              <a class="button button-outline" href="${whatsappLink('Olá! Gostaria de solicitar uma orientação inicial sobre previdência.') }" target="_blank" rel="noopener">Falar no WhatsApp</a>
             </div>
-            <p class="trust-line"><span class="trust-dot" aria-hidden="true"></span> Atendimento presencial e on-line, com linguagem simples.</p>
+            <div class="rprev-contact-strip"><span>WhatsApp</span><strong>(11) 95333-8793</strong><a href="${RPREV_INSTAGRAM}" target="_blank" rel="noopener">@rprev_</a></div>
           </div>
-          <aside class="hero-card" aria-label="Como funciona o primeiro atendimento">
-            <div class="eyebrow">Primeiro atendimento</div>
-            <h2 class="display">Comece com tranquilidade.</h2>
-            <p>Conte brevemente o que aconteceu. O escritório analisa a solicitação e entra em contato no melhor horário para você.</p>
-            <ul class="mini-list">
-              <li>Formulário simples e seguro</li>
-              <li>Sem envio de documentos nesta etapa</li>
-              <li>Retorno por WhatsApp ou telefone</li>
-            </ul>
+          <aside class="rprev-hero-card" aria-label="Informações sobre o primeiro atendimento">
+            <img src="assets/rprev-logo.svg" alt="RPREV" />
+            <div>
+              <div class="eyebrow">Primeiro passo</div>
+              <h2 class="display">Conte sua situação com tranquilidade.</h2>
+              <p>Você ou um familiar preenche um formulário simples. A equipe organiza o pedido e retorna pelo canal informado.</p>
+              <ul class="mini-list"><li>Sem documentos nesta primeira etapa</li><li>Atendimento pensado para você e sua família</li><li>Retorno por WhatsApp ou telefone</li></ul>
+            </div>
           </aside>
         </div>
       </section>
 
-      <section id="como-ajudamos" class="section section-light">
+      <section id="atuacao" class="section section-light">
         <div class="container">
-          <div class="section-heading">
-            <div class="eyebrow">Atuação previdenciária</div>
-            <h2 class="display">Uma análise atenta para cada situação.</h2>
-            <p>O primeiro passo é entender sua necessidade. Cada caso é analisado individualmente pelo advogado.</p>
+          <div class="section-heading"><div class="eyebrow">Como a RPREV pode ajudar</div><h2 class="display">Orientação para momentos importantes.</h2><p>Uma conversa inicial clara para entender sua necessidade e indicar os próximos passos adequados ao seu caso.</p></div>
+          <div class="benefit-grid rprev-services">
+            <article class="benefit"><div class="icon-box">01</div><strong>Aposentadorias</strong><p>Por idade, tempo de contribuição, modalidades especiais e planejamento previdenciário.</p></article>
+            <article class="benefit"><div class="icon-box">02</div><strong>Benefícios do INSS</strong><p>Orientação inicial em situações de benefício negado, suspenso, cortado ou em revisão.</p></article>
+            <article class="benefit"><div class="icon-box">03</div><strong>BPC e pensão</strong><p>Informações iniciais para BPC/LOAS, pensão por morte e benefícios por incapacidade.</p></article>
           </div>
-          <div class="benefit-grid">
-            <article class="benefit"><div class="icon-box">01</div><strong>Aposentadorias</strong><p>Orientação para aposentadoria por idade, tempo de contribuição e outras modalidades aplicáveis.</p></article>
-            <article class="benefit"><div class="icon-box">02</div><strong>Benefícios do INSS</strong><p>Análise de benefícios negados, suspensos, cortados ou que precisam de revisão.</p></article>
-            <article class="benefit"><div class="icon-box">03</div><strong>BPC, pensão e incapacidade</strong><p>Atendimento para BPC/LOAS, pensão por morte e benefícios por incapacidade.</p></article>
+        </div>
+      </section>
+
+      <section id="como-funciona" class="section rprev-dark-section">
+        <div class="container"><div class="section-heading"><div class="eyebrow">Atendimento organizado</div><h2 class="display">Um caminho simples do primeiro contato à análise.</h2></div>
+          <div class="steps-grid">
+            <article><span>1</span><strong>Solicite a análise</strong><p>Preencha os dados essenciais ou fale pelo WhatsApp.</p></article>
+            <article><span>2</span><strong>Conte o básico</strong><p>Você explica brevemente sua situação, sem enviar senhas ou documentos nesta etapa.</p></article>
+            <article><span>3</span><strong>Receba o retorno</strong><p>A equipe organiza o pedido e entra em contato para orientar os próximos passos.</p></article>
           </div>
         </div>
       </section>
 
       <section id="depoimentos" class="section testimonials-section">
-        <div class="container">
-          <div class="section-heading">
-            <div class="eyebrow">Experiências de clientes</div>
-            <h2 class="display">Atendimento que começa com escuta.</h2>
-            <p>Veja como essa área ficará no site final, quando houver relatos reais e autorizados.</p>
-          </div>
-          <div class="demo-testimonial-alert"><strong>Demonstração visual:</strong> os nomes, avatares e textos abaixo são fictícios e existem somente para mostrar o layout. Eles não serão publicados na versão final.</div>
-          <div class="testimonial-grid" aria-label="Demonstração visual de depoimentos">
-            ${DEMO_TESTIMONIALS.map((testimonial) => `
-              <article class="testimonial-placeholder">
-                <div class="testimonial-avatar" aria-label="Avatar ilustrativo de ${testimonial.name}">${testimonial.initials}</div>
-                <div><span>${testimonial.area}</span><strong>${testimonial.name}</strong></div>
-                <p>${testimonial.quote}</p>
-              </article>`).join('')}
-          </div>
-          <p class="testimonial-note">Na versão final, cada card será substituído por relato verdadeiro, nome abreviado e foto somente quando houver autorização expressa do cliente.</p>
+        <div class="container"><div class="section-heading"><div class="eyebrow">Experiências de clientes</div><h2 class="display">Atendimento que começa com escuta.</h2><p>Veja como essa área ficará quando houver relatos reais e autorizados.</p></div>
+          <div class="demo-testimonial-alert"><strong>Demonstração visual:</strong> nomes, avatares e textos abaixo são fictícios e existem somente para mostrar o layout. Eles não serão publicados na versão final.</div>
+          <div class="testimonial-grid">${DEMO_TESTIMONIALS.map((item) => `<article class="testimonial-placeholder"><div class="testimonial-avatar">${item.initials}</div><div><span>${item.area}</span><strong>${item.name}</strong></div><p>${item.quote}</p></article>`).join('')}</div>
         </div>
       </section>
 
       <section id="solicitar" class="section section-navy">
         <div class="container form-layout">
-          <div class="form-intro">
-            <div class="eyebrow">Solicite uma análise inicial</div>
-            <h2 class="display">Vamos entender sua situação.</h2>
-            <p>Preencha os dados abaixo. O escritório avaliará sua solicitação e entrará em contato pelo telefone ou WhatsApp informado.</p>
-            <div class="notice"><strong>Importante:</strong> nesta primeira etapa, não envie senhas, dados bancários, documentos ou informações médicas detalhadas.</div>
-          </div>
-
+          <div class="form-intro"><div class="eyebrow">Solicite uma análise inicial</div><h2 class="display">Vamos entender sua situação.</h2><p>Preencha os dados abaixo. A equipe avalia sua solicitação e entra em contato pelo telefone ou WhatsApp informado.</p><div class="notice"><strong>Importante:</strong> nesta primeira etapa, não envie senhas, dados bancários, fotos de documentos ou informações médicas detalhadas.</div></div>
           <form id="intake-form" class="intake-form" novalidate>
-            <div class="form-row">
-              <div class="field"><label for="nome">Nome completo *</label><input id="nome" name="nome" autocomplete="name" required /></div>
-              <div class="field"><label for="telefone">Telefone com WhatsApp *</label><input id="telefone" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required /></div>
-            </div>
-            <div class="form-row">
-              <div class="field"><label for="cidade">Cidade e estado *</label><input id="cidade" name="cidade" autocomplete="address-level2" placeholder="Ex.: São Paulo/SP" required /></div>
-              <div class="field"><label for="responsavel">Familiar ou responsável</label><input id="responsavel" name="responsavel" placeholder="Se outra pessoa está preenchendo" /></div>
-            </div>
-            <div class="field">
-              <label for="assunto">Como podemos ajudar? *</label>
-              <select id="assunto" name="assunto" required>
-                <option value="">Selecione uma opção</option>
-                <option>Aposentadoria</option>
-                <option>Benefício do INSS negado, suspenso ou cortado</option>
-                <option>BPC/LOAS</option>
-                <option>Pensão por morte</option>
-                <option>Benefício por incapacidade</option>
-                <option>Outro assunto previdenciário</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="descricao">Conte brevemente o que aconteceu <span aria-hidden="true">(opcional)</span></label>
-              <textarea id="descricao" name="descricao" maxlength="800" placeholder="Escreva somente o que for necessário para o primeiro contato."></textarea>
-              <small>Evite informar senhas, dados bancários e enviar documentos nesta etapa.</small>
-            </div>
-            <div class="field">
-              <label for="horario">Melhor horário para retorno *</label>
-              <select id="horario" name="horario" required>
-                <option value="">Selecione</option><option>Manhã</option><option>Tarde</option><option>Fim da tarde</option><option>Qualquer horário comercial</option>
-              </select>
-            </div>
-            <label class="checkbox"><input type="checkbox" name="consentimento" required /><span>Autorizo o escritório a entrar em contato pelos dados informados e declaro estar ciente do uso dessas informações para o atendimento inicial.</span></label>
-            <button class="button button-gold" type="submit">Enviar solicitação <span aria-hidden="true">→</span></button>
-            <p id="form-message" class="form-message" role="status"></p>
+            <div class="form-row"><div class="field"><label for="nome">Nome completo *</label><input id="nome" name="nome" autocomplete="name" required /></div><div class="field"><label for="telefone">Telefone com WhatsApp *</label><input id="telefone" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required /></div></div>
+            <div class="form-row"><div class="field"><label for="cidade">Cidade e estado *</label><input id="cidade" name="cidade" placeholder="Ex.: São Paulo/SP" required /></div><div class="field"><label for="responsavel">Familiar ou responsável</label><input id="responsavel" name="responsavel" placeholder="Se outra pessoa está preenchendo" /></div></div>
+            <div class="field"><label for="assunto">Como podemos ajudar? *</label><select id="assunto" name="assunto" required><option value="">Selecione uma opção</option><option>Aposentadoria por idade</option><option>Aposentadoria por tempo de contribuição</option><option>Aposentadoria especial</option><option>Benefício do INSS negado, suspenso ou cortado</option><option>BPC/LOAS</option><option>Pensão por morte</option><option>Benefício por incapacidade</option><option>Revisão de benefício</option><option>Outro assunto previdenciário</option></select></div>
+            <div class="field"><label for="descricao">Conte brevemente o que aconteceu <span aria-hidden="true">(opcional)</span></label><textarea id="descricao" name="descricao" maxlength="800" placeholder="Escreva somente o necessário para o primeiro contato."></textarea><small>Evite informar senhas, dados bancários, documentos ou informações médicas detalhadas.</small></div>
+            <div class="field"><label for="horario">Melhor horário para retorno *</label><select id="horario" name="horario" required><option value="">Selecione</option><option>Manhã</option><option>Tarde</option><option>Fim da tarde</option><option>Qualquer horário comercial</option></select></div>
+            <label class="checkbox"><input type="checkbox" name="consentimento" required /><span>Autorizo o contato da RPREV pelos dados informados e declaro estar ciente do uso dessas informações para o atendimento inicial.</span></label>
+            <button class="button button-gold" type="submit">Enviar solicitação <span aria-hidden="true">→</span></button><p id="form-message" class="form-message" role="status"></p>
           </form>
         </div>
       </section>
 
-      <section id="atendimento" class="section section-light">
-        <div class="container section-heading">
-          <div class="eyebrow">Atendimento responsável</div>
-          <h2 class="display">O primeiro contato é o começo de uma conversa.</h2>
-          <p>O envio deste formulário não constitui contratação ou garantia de resultado. Cada situação depende de análise individual do advogado.</p>
-        </div>
-      </section>
+      <section id="duvidas" class="section section-light"><div class="container faq-layout"><div class="section-heading"><div class="eyebrow">Dúvidas frequentes</div><h2 class="display">Informação simples antes do primeiro contato.</h2></div><div class="faq-list"><details><summary>Preciso enviar documentos pelo site?</summary><p>Não. Neste primeiro contato, informe apenas os dados básicos. A equipe orientará sobre documentos quando for necessário.</p></details><details><summary>Um familiar pode solicitar atendimento?</summary><p>Sim. O familiar pode preencher o formulário e informar seu nome no campo de responsável.</p></details><details><summary>O envio do formulário garante um benefício?</summary><p>Não. Cada situação depende de análise individual e do atendimento adequado ao caso.</p></details></div></div></section>
     </main>
-
-    <footer class="footer"><div class="container"><p>© ${new Date().getFullYear()} Erick Advocacia Previdenciária.</p><p>Informação, orientação e atendimento individualizado.</p></div></footer>
+    <a class="floating-whatsapp" href="${whatsappLink('Olá! Gostaria de falar com a RPREV.') }" target="_blank" rel="noopener" aria-label="Falar com a RPREV pelo WhatsApp">◔ <span>WhatsApp</span></a>
+    <footer class="footer"><div class="container"><div><strong>RPREV Assessoria Previdenciária</strong><p>Planejamento, segurança e tranquilidade.</p></div><div><a href="${RPREV_INSTAGRAM}" target="_blank" rel="noopener">Instagram @rprev_</a><br /><a href="${whatsappLink('Olá! Gostaria de falar com a RPREV.') }" target="_blank" rel="noopener">(11) 95333-8793</a></div></div></footer>
   `;
 }
 
 function initForm() {
   const form = document.querySelector('#intake-form');
   const message = document.querySelector('#form-message');
-
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    const formData = new FormData(form);
-    const lead = {
-      id: nextId(),
-      nome: formData.get('nome').trim(),
-      telefone: formData.get('telefone').trim(),
-      cidade: formData.get('cidade').trim(),
-      responsavel: formData.get('responsavel').trim(),
-      assunto: formData.get('assunto'),
-      descricao: formData.get('descricao').trim(),
-      horario: formData.get('horario'),
-      status: 'Novo contato',
-      origem: 'Site',
-      submittedAt: new Date().toISOString(),
-      observacoes: ''
-    };
-
-    const leads = getLeads();
-    leads.unshift(lead);
-    saveLeads(leads);
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const values = new FormData(form);
+    const lead = RprevStore.addLead({ nome: values.get('nome').trim(), telefone: values.get('telefone').trim(), cidade: values.get('cidade').trim(), responsavel: values.get('responsavel').trim(), assunto: values.get('assunto'), descricao: values.get('descricao').trim(), horario: values.get('horario') });
     form.reset();
-    message.textContent = `Solicitação enviada com sucesso. Protocolo: ${lead.id}. O escritório retornará pelo contato informado.`;
+    message.textContent = `Solicitação recebida. Seu protocolo é ${lead.id}. A RPREV retornará pelo contato informado.`;
     message.classList.add('show');
-    message.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 }
 
+RprevStore.ensure();
 renderPage();
 initForm();
