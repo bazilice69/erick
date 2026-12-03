@@ -21,11 +21,11 @@ function renderPage() {
           <span>RPREV<small>Assessoria Previdenciária</small></span>
         </a>
         <nav class="nav-links" aria-label="Navegação principal">
-          <a href="#atuacao">Atuação</a>
-          <a href="#como-funciona">Como funciona</a>
-          <a href="#duvidas">Dúvidas</a>
-          <a href="${RPREV_INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>
-          <a href="login.html">Área do escritório</a>
+          <a class="desktop-nav-link" href="#atuacao">Atuação</a>
+          <a class="desktop-nav-link" href="#como-funciona">Como funciona</a>
+          <a class="desktop-nav-link" href="#duvidas">Dúvidas</a>
+          <a class="button button-outline button-small instagram-nav-button" href="${RPREV_INSTAGRAM}" target="_blank" rel="noopener" aria-label="Abrir Instagram da RPREV">◎ <span>Instagram</span></a>
+          <a class="button button-outline button-small admin-nav-button" href="login.html" aria-label="Entrar na área administrativa">▣ <span>Painel</span></a>
           <a class="button button-gold button-small" href="#solicitar">Solicitar análise</a>
         </nav>
       </div>
@@ -40,7 +40,8 @@ function renderPage() {
             <p class="hero-copy">Orientação inicial para aposentadoria, benefícios do INSS, BPC/LOAS, pensão por morte, revisão de benefício e outras demandas previdenciárias.</p>
             <div class="hero-actions">
               <a class="button button-gold" href="#solicitar">Solicitar análise inicial <span aria-hidden="true">→</span></a>
-              <a class="button button-outline" href="${whatsappLink('Olá! Gostaria de solicitar uma orientação inicial sobre previdência.') }" target="_blank" rel="noopener">Falar no WhatsApp</a>
+              <a class="button button-outline whatsapp-button" href="${whatsappLink('Olá! Gostaria de solicitar uma orientação inicial sobre previdência.') }" target="_blank" rel="noopener">◔ Falar no WhatsApp</a>
+              <a class="button button-outline instagram-button" href="${RPREV_INSTAGRAM}" target="_blank" rel="noopener">◎ Ver Instagram</a>
             </div>
             <div class="rprev-contact-strip"><span>WhatsApp</span><strong>(11) 95333-8793</strong><a href="${RPREV_INSTAGRAM}" target="_blank" rel="noopener">@rprev_</a></div>
           </div>
@@ -102,7 +103,7 @@ function renderPage() {
       <section id="duvidas" class="section section-light"><div class="container faq-layout"><div class="section-heading"><div class="eyebrow">Dúvidas frequentes</div><h2 class="display">Informação simples antes do primeiro contato.</h2></div><div class="faq-list"><details><summary>Preciso enviar documentos pelo site?</summary><p>Não. Neste primeiro contato, informe apenas os dados básicos. A equipe orientará sobre documentos quando for necessário.</p></details><details><summary>Um familiar pode solicitar atendimento?</summary><p>Sim. O familiar pode preencher o formulário e informar seu nome no campo de responsável.</p></details><details><summary>O envio do formulário garante um benefício?</summary><p>Não. Cada situação depende de análise individual e do atendimento adequado ao caso.</p></details></div></div></section>
     </main>
     <a class="floating-whatsapp" href="${whatsappLink('Olá! Gostaria de falar com a RPREV.') }" target="_blank" rel="noopener" aria-label="Falar com a RPREV pelo WhatsApp">◔ <span>WhatsApp</span></a>
-    <footer class="footer"><div class="container"><div><strong>RPREV Assessoria Previdenciária</strong><p>Planejamento, segurança e tranquilidade.</p></div><div><a href="${RPREV_INSTAGRAM}" target="_blank" rel="noopener">Instagram @rprev_</a><br /><a href="${whatsappLink('Olá! Gostaria de falar com a RPREV.') }" target="_blank" rel="noopener">(11) 95333-8793</a></div></div></footer>
+    <footer class="footer"><div class="container"><div><strong>RPREV Assessoria Previdenciária</strong><p>Planejamento, segurança e tranquilidade.</p></div><div class="footer-links"><a class="footer-social" href="${RPREV_INSTAGRAM}" target="_blank" rel="noopener">◎ Instagram @rprev_</a><a class="footer-social" href="${whatsappLink('Olá! Gostaria de falar com a RPREV.') }" target="_blank" rel="noopener">◔ WhatsApp (11) 95333-8793</a><a class="footer-admin" href="login.html">▣ Área administrativa</a></div></div></footer>
   `;
 }
 
